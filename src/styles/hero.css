@@ -1,0 +1,204 @@
+/* ─────────────────────────────────────────────────────────────
+   Hero (pinned 340vh) + Ray-traced Black Hole shader
+   ───────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  height: 340vh;
+  background: var(--ink);
+  --p: 0;
+  --flood: 0;
+}
+
+.hero__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* Black hole canvas wrapper */
+.bh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.bh__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* WebGL2 fallback */
+.bh--static {
+  background:
+    radial-gradient(circle at 50% 52%, #070404 0 11%, #ff6a52 12.2%, #e3432f 16%, rgba(184, 32, 15, 0.35) 30%, #070404 62%),
+    radial-gradient(ellipse 68% 12% at 50% 52%, #fff0ea 0%, #ff6a52 24%, #e3432f 52%, transparent 78%),
+    var(--ink);
+}
+
+/* Subtle dark readability scrim beneath title */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(7, 4, 4, 0.08), rgba(7, 4, 4, 0.56) 90%),
+    linear-gradient(180deg, rgba(7, 4, 4, 0.45) 0%, transparent 26%, transparent 66%, rgba(7, 4, 4, 0.72) 100%);
+  opacity: calc(1 - var(--flood));
+}
+
+/* Accent red dive flood overlay */
+.hero__flood {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--red-hi) 0%, var(--red) 45%, var(--red) 100%);
+  opacity: var(--flood);
+  z-index: 5;
+}
+
+.hero__ui {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(84px, 12vh, 118px) var(--pad-x) clamp(26px, 5vh, 46px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: calc(1 - var(--p) * 3.1);
+  transform: translateY(calc(var(--p) * -90px));
+  will-change: opacity, transform;
+}
+
+.hero__title {
+  font-size: clamp(50px, 10.6vw, 152px);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  text-shadow: 0 12px 44px rgba(7, 4, 4, 0.65);
+  margin-top: clamp(6px, 2vh, 22px);
+}
+
+.hero__line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero__line > span {
+  display: block;
+  transform: translateY(108%);
+  opacity: 0;
+  transition: transform 0.95s var(--ease-out), opacity 0.7s ease;
+}
+
+.hero__line--2 {
+  text-align: right;
+}
+
+.hero__line--2 > span {
+  transition-delay: 0.1s;
+}
+
+.hero.is-ready .hero__line > span {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hero__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s var(--ease-out) 0.25s, transform 0.8s var(--ease-out) 0.25s;
+}
+
+.hero.is-ready .hero__foot {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__body {
+  max-width: 390px;
+  margin: 0;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.55;
+  color: var(--paper);
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.hero__pulse {
+  width: 22px;
+  height: 1px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red-hi);
+  transform: translateX(-100%);
+  animation: heroLine 2.1s var(--ease-in-out) infinite;
+}
+
+@keyframes heroLine {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    height: 300vh;
+  }
+
+  .hero__ui {
+    padding-top: 96px;
+  }
+
+  .hero__title {
+    font-size: clamp(44px, 14vw, 82px);
+    line-height: 0.88;
+  }
+
+  .hero__line--2 {
+    text-align: left;
+  }
+
+  .hero__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero__body {
+    max-width: 320px;
+    font-size: 14px;
+  }
+}

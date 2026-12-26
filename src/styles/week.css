@@ -1,0 +1,180 @@
+/* ─────────────────────────────────────────────────────────────
+   The Week — Sticky framed photo + 5 scroll-active steps
+   ───────────────────────────────────────────────────────────── */
+
+.week {
+  position: relative;
+  background: var(--deep);
+  color: var(--paper);
+  padding: clamp(96px, 14vh, 160px) var(--pad-x) clamp(160px, 24vh, 260px);
+}
+
+.week__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.week__head {
+  margin-bottom: clamp(48px, 8vh, 92px);
+}
+
+.week__title {
+  font-size: clamp(38px, 6.2vw, 90px);
+  line-height: 0.9;
+  color: var(--paper);
+  margin-top: 16px;
+}
+
+.week__title span {
+  display: block;
+}
+
+.week__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: start;
+}
+
+/* Sticky left frame */
+.week__sticky {
+  position: sticky;
+  top: clamp(96px, 16vh, 148px);
+}
+
+.week__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 560px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.week__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.week__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  clip-path: inset(50% 0% 50% 0%);
+  transform: scale(1.06);
+  transition: clip-path 0.72s var(--ease-out), opacity 0.45s ease, transform 0.8s var(--ease-out);
+  will-change: clip-path, opacity, transform;
+}
+
+.week__layer.is-active {
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+  z-index: 2;
+}
+
+.week__frame-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  max-width: 560px;
+}
+
+.week__frame-meta strong {
+  color: var(--paper);
+}
+
+/* Right scrolling steps */
+.week__steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.week__step {
+  min-height: 54vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  opacity: 0.34;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.week__step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.week__step.is-active {
+  opacity: 1;
+}
+
+.week__step-n {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--red-hi);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+}
+
+.week__step-title {
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 0.96;
+  margin: 0 0 16px;
+  color: var(--paper);
+}
+
+.week__step-text {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 460px;
+}
+
+.week__step.is-active .week__step-text {
+  color: var(--paper);
+}
+
+/* Inline mobile preview */
+.week__mobile-ph {
+  display: none;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 20px 0 6px;
+}
+
+@media (max-width: 900px) {
+  .week__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week__sticky {
+    display: none;
+  }
+
+  .week__step {
+    min-height: auto;
+    opacity: 1;
+    padding: 36px 0;
+  }
+
+  .week__step-text {
+    color: var(--paper);
+  }
+
+  .week__mobile-ph {
+    display: block;
+  }
+}
